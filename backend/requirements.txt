@@ -1,0 +1,18 @@
+# FastAPI and server dependencies
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+
+# Configuration and environment management
+pydantic==2.10.4
+pydantic-settings==2.7.0
+python-dotenv==1.0.0
+
+# HTTP client for Google Maps API
+httpx==0.25.2
+
+# Additional utilities
+python-multipart==0.0.6
+
+# Testing dependencies
+pytest==7.4.3
+pytest-asyncio==0.21.1

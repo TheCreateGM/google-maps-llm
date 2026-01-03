@@ -1,0 +1,186 @@
+{
+  "id": "tool_location_finder",
+  "name": "location_finder",
+  "description": "Find locations and places using Google Maps APIs. This tool can search for restaurants, shops, landmarks, and other places based on natural language queries.",
+  "version": "1.0.0",
+  "author": "LLM Maps Integration API",
+  "type": "api_tool",
+  "config": {
+    "api": {
+      "base_url": "http://localhost:8000",
+      "endpoint": "/api/find-location",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      "timeout": 30
+    },
+    "function_schema": {
+      "type": "function",
+      "function": {
+        "name": "find_location",
+        "description": "Search for places and locations using Google Maps APIs. Returns detailed information about places including addresses, ratings, and an embedded map for visualization.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "What to search for (e.g., 'coffee shops', 'restaurants', 'gas stations', 'hotels'). Use descriptive terms for better results.",
+              "minLength": 2,
+              "maxLength": 200,
+              "examples": [
+                "coffee shops",
+                "Italian restaurants",
+                "gas stations",
+                "hotels",
+                "pharmacies",
+                "tourist attractions"
+              ]
+            },
+            "location": {
+              "type": "string",
+              "description": "Where to search (e.g., 'Eiffel Tower', 'Tokyo', 'downtown San Francisco', 'near me'). Can be a landmark, city, address, or general area.",
+              "minLength": 2,
+              "maxLength": 200,
+              "examples": [
+                "Eiffel Tower, Paris",
+                "Times Square, New York",
+                "Tokyo, Japan",
+                "downtown San Francisco",
+                "near Central Park",
+                "London, UK"
+              ]
+            },
+            "max_results": {
+              "type": "integer",
+              "description": "Maximum number of places to return (1-20). Default is 5.",
+              "minimum": 1,
+              "maximum": 20,
+              "default": 5
+            }
+          },
+          "required": [
+            "query",
+            "location"
+          ]
+        }
+      }
+    },
+    "response_format": {
+      "type": "object",
+      "properties": {
+        "places": {
+          "type": "array",
+          "description": "List of found places with details",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "address": {
+                "type": "string"
+              },
+              "coordinates": {
+                "type": "object",
+                "properties": {
+                  "latitude": {
+                    "type": "number"
+                  },
+                  "longitude": {
+                    "type": "number"
+                  }
+                }
+              },
+              "rating": {
+                "type": "number"
+              },
+              "price_level": {
+                "type": "integer"
+              },
+              "place_id": {
+                "type": "string"
+              },
+              "types": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "map_embed_html": {
+          "type": "string",
+          "description": "HTML iframe code for embedded Google Map"
+        },
+        "center_coordinates": {
+          "type": "object",
+          "properties": {
+            "latitude": {
+              "type": "number"
+            },
+            "longitude": {
+              "type": "number"
+            }
+          }
+        },
+        "query_metadata": {
+          "type": "object",
+          "description": "Additional information about the search"
+        }
+      }
+    },
+    "usage_examples": [
+      {
+        "description": "Find coffee shops near a landmark",
+        "input": {
+          "query": "coffee shops",
+          "location": "Eiffel Tower, Paris",
+          "max_results": 5
+        },
+        "expected_output": "Returns a list of coffee shops near the Eiffel Tower with an embedded map showing their locations"
+      },
+      {
+        "description": "Find restaurants in a city",
+        "input": {
+          "query": "Italian restaurants",
+          "location": "Rome, Italy",
+          "max_results": 10
+        },
+        "expected_output": "Returns Italian restaurants in Rome with ratings, addresses, and an interactive map"
+      },
+      {
+        "description": "Find nearby services",
+        "input": {
+          "query": "gas stations",
+          "location": "downtown Los Angeles",
+          "max_results": 3
+        },
+        "expected_output": "Returns gas stations in downtown LA with locations marked on an embedded map"
+      }
+    ],
+    "error_handling": {
+      "common_errors": [
+        {
+          "code": "VALIDATION_ERROR",
+          "description": "Invalid input parameters",
+          "resolution": "Check that query and location are provided and meet length requirements"
+        },
+        {
+          "code": "EXTERNAL_SERVICE_ERROR",
+          "description": "Google Maps API unavailable",
+          "resolution": "Try again later or check API key configuration"
+        },
+        {
+          "code": "RATE_LIMIT",
+          "description": "Too many requests",
+          "resolution": "Wait before making another request"
+        }
+      ]
+    }
+  },
+  "enabled": true,
+  "auto_approve": false
+}

@@ -1,0 +1,11 @@
+{
+  "auth_type": "none",
+  "description": "No authentication required - API is open for local development",
+  "last_updated": "2024-01-15T10:30:00Z",
+  "enabled": false,
+  "headers": {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+    "User-Agent": "OpenWebUI-LocationFinder/1.0"
+  }
+}
